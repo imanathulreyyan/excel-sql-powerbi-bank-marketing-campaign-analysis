@@ -7,7 +7,7 @@
 
 A combined **Excel + SQL + Power BI** project that answers one business question: **which customers say yes when a bank phones them to offer a term deposit, and when and how should the bank call?** The same numbers are produced in every tool, so each stage can be checked against the others.
 
-![Dashboard](powerbi/Bank_Marketing_Dashboard.png)
+![Dashboard](powerbi/Bank_Marketing_Campign_Dashboard.png)
 
 ---
 
@@ -117,18 +117,18 @@ The file starts with a short **data preparation** part: the cleaned table `bank`
 
 | # | Query | What it answers | Result |
 |---|---|---|---|
-| 1 | Overall conversion | 41,176 contacts, 4,639 yes, 11.27% | [screenshot](sql/images/q01_overall_conversion.png) |
-| 2 | By job | Which jobs say yes most? | [screenshot](sql/images/q02_conversion_by_job.png) |
-| 3 | By age group | Is age a factor? | [screenshot](sql/images/q03_conversion_by_age_group.png) |
-| 4 | By month | When does the bank succeed? | [screenshot](sql/images/q04_conversion_by_month.png) |
-| 5 | By previous outcome | Does past success repeat? | [screenshot](sql/images/q05_previous_campaign_outcome.png) |
-| 6 | By contact channel | Mobile or landline? | [screenshot](sql/images/q06_contact_channel.png) |
-| 7 | By number of calls | When does calling again stop paying off? | [screenshot](sql/images/q07_calls_to_same_person.png) |
-| 8 | Housing loan x personal loan | Do existing loans change the answer? | [screenshot](sql/images/q08_housing_loan_x_personal_loan.png) |
-| 9 | Best job x age segments | `HAVING COUNT(*) >= 200` removes tiny groups | [screenshot](sql/images/q09_best_job_x_age_segments.png) |
-| 10 | By interest rate | Does the economy matter? | [screenshot](sql/images/q10_interest_rate_euribor.png) |
-| 11 | Month ranking | CTE and `RANK() OVER` | [screenshot](sql/images/q11_month_ranking.png) |
-| 12 | New vs earlier-contacted customers | 3.7% were contacted before: 63.8% said yes against 9.3% of new customers | [screenshot](sql/images/q12_new_vs_returning_customers.png) |
+| 1 | Overall conversion | 41,176 contacts, 4,639 yes, 11.27% | [Overall conversion](sql/images/q01_overall_conversion.png) |
+| 2 | By job | Which jobs say yes most? | [By job](sql/images/q02_conversion_by_job.png) |
+| 3 | By age group | Is age a factor? | [By age group](sql/images/q03_conversion_by_age_group.png) |
+| 4 | By month | When does the bank succeed? | [By month](sql/images/q04_conversion_by_month.png) |
+| 5 | By previous outcome | Does past success repeat? | [By previous outcome](sql/images/q05_previous_campaign_outcome.png) |
+| 6 | By contact channel | Mobile or landline? | [By contact channel](sql/images/q06_contact_channel.png) |
+| 7 | By number of calls | When does calling again stop paying off? | [By number of calls](sql/images/q07_calls_to_same_person.png) |
+| 8 | Housing loan x personal loan | Do existing loans change the answer? | [Housing loan x personal loan](sql/images/q08_housing_loan_x_personal_loan.png) |
+| 9 | Best job x age segments | `HAVING COUNT(*) >= 200` removes tiny groups | [Best job x age segments](sql/images/q09_best_job_x_age_segments.png) |
+| 10 | By interest rate | Does the economy matter? | [By interest rate](sql/images/q10_interest_rate_euribor.png) |
+| 11 | Month ranking | CTE and `RANK() OVER` | [Month ranking](sql/images/q11_month_ranking.png) |
+| 12 | New vs earlier-contacted customers | 3.7% were contacted before: 63.8% said yes against 9.3% of new customers | [New vs earlier-contacted customers](sql/images/q12_new_vs_returning_customers.png) |
 
 ```sql
 SELECT job, COUNT(*) AS contacts, SUM(subscribed) AS yes_count,
@@ -160,7 +160,7 @@ ORDER BY rate DESC;
 
 ## 📉 Stage 3: Power BI
 
-Files: [`powerbi/Bank_Marketing.pbix`](powerbi/Bank_Marketing.pbix), [`powerbi/Bank_Marketing_Dashboard.pdf`](powerbi/Bank_Marketing_Dashboard.pdf), [`powerbi/Bank_Marketing_Dashboard.png`](powerbi/Bank_Marketing_Dashboard.png) and the canvas image [`powerbi/Bank_Dashboard_Background.png`](powerbi/Bank_Dashboard_Background.png)
+Files: [`powerbi/Bank_Marketing.pbix`](powerbi/Bank_Marketing.pbix), [`powerbi/Bank_Marketing_Campign_Dashboard.pdf`](powerbi/Bank_Marketing_Campign_Dashboard.pdf) and [`powerbi/Bank_Marketing_Campign_Dashboard.png`](powerbi/Bank_Marketing_Campign_Dashboard.png) 
 
 A one-page dashboard (1920 x 1080) built on the cleaned `Bank` table (41,176 rows). The data is loaded with a semicolon delimiter and de-duplicated in Power Query (`Remove Duplicates`), which gives the same row count as Excel and SQL.
 
@@ -239,7 +239,6 @@ excel-sql-powerbi-bank-marketing-campaign-analysis/
     ├── Bank_Marketing.pbix
     ├── Bank_Marketing_Dashboard.pdf
     ├── Bank_Marketing_Dashboard.png
-    └── Bank_Dashboard_Background.png
 ```
 
 ## ▶️ How to Reproduce
