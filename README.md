@@ -268,4 +268,4 @@ BSc Applied Data Analytics, University of Colombo
 
 🔗 [LinkedIn](https://www.linkedin.com/in/imanathul-reyyan) · 🌐 [Portfolio](https://imanathulreyyan.github.io)
 
-*Data: Bank Marketing, UCI Machine Learning Repository (CC BY 4.0), by Moro, Cortez and Rita.*
+*Project 16 of 19 in my data analytics portfolio (Excel → SQL → Power BI → combined projects).*
